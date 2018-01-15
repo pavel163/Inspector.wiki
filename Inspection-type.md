@@ -1,5 +1,5 @@
-* [InspectionView] - for checking a view.
-* [InspectionVariable] - for check a variable.
+* [InspectionView] - to check a view.
+* [InspectionVariable] - to check a variable.
 * [InspectionPair] - to check two objects that depend on each other
 
 **InspectionView**
