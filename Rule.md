@@ -1,0 +1,1 @@
+* NotNullRule
