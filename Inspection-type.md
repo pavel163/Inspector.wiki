@@ -44,9 +44,31 @@ Inspection<String> inspectionVariable = new InspectVariableBuilder<>(variable)
                 .build();
 ```
 
+**InspectionPair**
+
+To create an `InspectionPair`, use [InspectPairBuilder]
+```java
+Inspection<String> inspectionView1 = new TextInputLayoutInspectViewBuilder(til1)
+                .addRule(new TextNotEmptyRule("Поле 1 не должно быть пустым"))
+                .build();
+
+        Inspection<String> inspectionView2 = new TextInputLayoutInspectViewBuilder(til2)
+                .addRule(new TextNotEmptyRule("Поле 2 не должно быть пустым"))
+                .build();
+
+        Inspection<Pair<String, String>> inspectionPair = new InspectPairBuilder<>(inspectionView1, inspectionView2)
+                .addRule(new ConfirmPasswordRule("error"))
+                .addErrorListener((inspections, enabled, error) -> inspections.second.setErrorEnabled(enabled, error))
+                .build();
+
+        inspector.addInspection(inspectionPair);
+```
+When you use `InspectionPair`, you only need to add it to the `Inspector`.
+
   [InspectionView]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/view/InspectionView.java
   [InspectionVariable]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/variable/InspectionVariable.java
   [InspectionPair]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/pair/InspectionPair.java
   [InspectViewBuilder]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/view/InspectViewBuilder.java
   [TextInputLayoutInspectViewBuilder]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/view/TextInputLayoutInspectViewBuilder.java
   [InspectVariableBuilder]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/variable/InspectVariableBuilder.java
+  [InspectPairBuilder]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/pair/InspectPairBuilder.java
