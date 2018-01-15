@@ -52,11 +52,11 @@ Inspection<String> inspectionView1 = new TextInputLayoutInspectViewBuilder(til1)
                 .addRule(new TextNotEmptyRule("Поле 1 не должно быть пустым"))
                 .build();
 
-        Inspection<String> inspectionView2 = new TextInputLayoutInspectViewBuilder(til2)
+Inspection<String> inspectionView2 = new TextInputLayoutInspectViewBuilder(til2)
                 .addRule(new TextNotEmptyRule("Поле 2 не должно быть пустым"))
                 .build();
 
-        Inspection<Pair<String, String>> inspectionPair = new InspectPairBuilder<>(inspectionView1, inspectionView2)
+Inspection<Pair<String, String>> inspectionPair = new InspectPairBuilder<>(inspectionView1, inspectionView2)
                 .addRule(new ConfirmPasswordRule("error"))
                 .addErrorListener((inspections, enabled, error) -> inspections.second.setErrorEnabled(enabled, error))
                 .build();
