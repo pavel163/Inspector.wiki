@@ -1,5 +1,5 @@
 Welcome to the Inspector wiki!
-* Quick Start
-* Inspection type
-* Custom rule
-* Inspection for any view
+* [[Initializing]]
+* [[Inspection type]]
+* [[OnInspectListener]]
+* [[Rule]]
