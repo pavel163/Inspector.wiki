@@ -1,13 +1,11 @@
 * [InspectionView] - for checking a view.
-* [InspectionValue] - for check a variable.
+* [InspectionVariable] - for check a variable.
 * [InspectionPair] - to check two objects that depend on each other
 
 **InspectionView**
-
 To create an `InspectionView`, use [InspectViewBuilder]
-
 ```java
-Inspection<String> inspectionView = new InspectViewBuilder< EditText, String>(new EditText(this))
+Inspection<String> inspectionView = new InspectViewBuilder<EditText, String>(new EditText(this))
                 .addRule(new TextNotEmptyRule("text is empty"))
                 .addValueListener(new InspectionView.OnValueListener<EditText, String>() {
                     @Override
@@ -24,15 +22,28 @@ Inspection<String> inspectionView = new InspectViewBuilder< EditText, String>(ne
                 .build();
 ```
 For `TextInputLayout` there is a [TextInputLayoutInspectViewBuilder]:
-
 ```java
 Inspection<String> inspectionView2 = new TextInputLayoutInspectViewBuilder(textInputLayoutView)
                .addRule(new TextNotEmptyRule("error message"))
                .build();
 ```
 
+**InspectionValue**
+To create an `InspectionValue`, use [InspectValueBuilder]
+```java
+Inspection<String> inspectionVariable = new InspectVariableBuilder<>(variable)
+                .addRule(new TextNotEmptyRule("error"))
+                .addErrorListener(new InspectionVariable.OnErrorListener() {
+                    @Override
+                    public void setErrorEnabled(boolean enabled, String error) {
+                        //do something
+                    }
+                })
+                .build();
+```
+
   [InspectionView]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/view/InspectionView.java
-  [InspectionValue]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/value/InspectionValue.java
+  [InspectionVariable]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/value/InspectionValue.java
   [InspectionPair]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/pair/InspectionPair.java
   [InspectViewBuilder]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/view/InspectViewBuilder.java
   [TextInputLayoutInspectViewBuilder]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/view/TextInputLayoutInspectViewBuilder.java
