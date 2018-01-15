@@ -61,7 +61,7 @@ Inspection<Pair<String, String>> inspectionPair = new InspectPairBuilder<>(inspe
                 .addErrorListener((inspections, enabled, error) -> inspections.second.setErrorEnabled(enabled, error))
                 .build();
 
-        inspector.addInspection(inspectionPair);
+inspector.addInspection(inspectionPair);
 ```
 When you use `InspectionPair`, you only need to add it to the `Inspector`.
 
