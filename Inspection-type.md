@@ -23,7 +23,13 @@ Inspection<String> inspectionView = new InspectViewBuilder< EditText, String>(ne
                 })
                 .build();
 ```
-For `TextInputLayout` there is a [TextInputLayoutInspectViewBuilder]
+For `TextInputLayout` there is a [TextInputLayoutInspectViewBuilder]:
+
+```java
+Inspection<String> inspectionView2 = new TextInputLayoutInspectViewBuilder(textInputLayoutView)
+               .addRule(new TextNotEmptyRule("error message"))
+               .build();
+```
 
   [InspectionView]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/view/InspectionView.java
   [InspectionValue]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/value/InspectionValue.java
