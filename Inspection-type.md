@@ -28,8 +28,8 @@ Inspection<String> inspectionView2 = new TextInputLayoutInspectViewBuilder(textI
                .build();
 ```
 
-**InspectionValue**
-To create an `InspectionValue`, use [InspectValueBuilder]
+**InspectionVariable**
+To create an `InspectionVariable`, use [InspectVariableBuilder]
 ```java
 Inspection<String> inspectionVariable = new InspectVariableBuilder<>(variable)
                 .addRule(new TextNotEmptyRule("error"))
@@ -43,7 +43,8 @@ Inspection<String> inspectionVariable = new InspectVariableBuilder<>(variable)
 ```
 
   [InspectionView]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/view/InspectionView.java
-  [InspectionVariable]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/value/InspectionValue.java
+  [InspectionVariable]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/variable/InspectionVariable.java
   [InspectionPair]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/pair/InspectionPair.java
   [InspectViewBuilder]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/view/InspectViewBuilder.java
   [TextInputLayoutInspectViewBuilder]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/view/TextInputLayoutInspectViewBuilder.java
+  [InspectVariableBuilder]: https://github.com/pavel163/Inspector/blob/master/library/src/main/java/com/ebr163/inspector/variable/InspectVariableBuilder.java
