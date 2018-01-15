@@ -3,6 +3,7 @@
 * [InspectionPair] - to check two objects that depend on each other
 
 **InspectionView**
+
 To create an `InspectionView`, use [InspectViewBuilder]
 ```java
 Inspection<String> inspectionView = new InspectViewBuilder<EditText, String>(new EditText(this))
@@ -29,6 +30,7 @@ Inspection<String> inspectionView2 = new TextInputLayoutInspectViewBuilder(textI
 ```
 
 **InspectionVariable**
+
 To create an `InspectionVariable`, use [InspectVariableBuilder]
 ```java
 Inspection<String> inspectionVariable = new InspectVariableBuilder<>(variable)
